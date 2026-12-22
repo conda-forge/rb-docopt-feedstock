@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  name: docopt
+  version: "0.6.1"
+  ruby_min: "3.3"
+
+package:
+  name: rb-docopt
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 73f837ed376d015971712c17f7aafa021998b964b77d52997dcaff79d6727467
+
+build:
+  number: 1
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/docopt.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r docopt -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r docopt -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/docopt
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE
+  summary: Parse command line arguments from nothing more than a usage message
+  documentation: https://www.rubydoc.info/gems/docopt
+  repository: https://github.com/docopt/docopt
+
+extra:
+  recipe-maintainers:
+    - conda-forge/ruby
+    - pierrsc
